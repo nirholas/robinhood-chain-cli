@@ -410,9 +410,7 @@ strings, for example `{"x-api-key":"<your-key>"}`. Headers apply only when the e
 from `--rpc`, the matching `rpc`/`testnetRpc` config value, or the existing Alchemy URL; they are
 never sent to the SDK's public default endpoint. Inject the value from a secret manager or runtime
 environment rather than placing credentials in an RPC URL, command-line argument, or persistent
-config. The CLI does not add these headers to config output or logs. For a BlockVectra endpoint
-that authenticates with `x-api-key`, configure that header here and provide the endpoint with
-`--rpc` or the matching persistent RPC setting.
+config. The CLI does not add these headers to config output or logs.
 
 Persistent config keys (`hood config set <key> <value>`):
 
