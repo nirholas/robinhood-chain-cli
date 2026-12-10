@@ -1,0 +1,16 @@
+# hood-cli
+
+> hood-cli is a command-line tool for Robinhood Chain (mainnet chain ID 4663): instant reads of Stock Token prices, portfolios and memecoin launches with zero config, plus guarded swaps and transfers signed by an encrypted local wallet. npm package: hood-cli (binaries hood and hoodc).
+
+## Docs
+
+- [Home](https://nirholas.github.io/robinhood-chain-cli/): a live terminal backed by a captured mainnet session
+- [Command reference](https://nirholas.github.io/robinhood-chain-cli/commands.html): the real --help output of every command
+- [README](https://github.com/nirholas/robinhood-chain-cli/blob/main/README.md): install, command reference, configuration, exit codes and FAQ
+- [AGENTS.md](https://github.com/nirholas/robinhood-chain-cli/blob/main/AGENTS.md): build, test and layout for coding agents
+
+## Source
+
+- [GitHub](https://github.com/nirholas/robinhood-chain-cli)
+- [npm](https://www.npmjs.com/package/hood-cli)
+- [hoodchain SDK](https://github.com/nirholas/robinhood-chain-sdk): the base SDK hood-cli builds on

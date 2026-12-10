@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hood-cli — the command line for Robinhood Chain</title>
-<meta name="description" content="hood-cli: instant reads with zero config, guarded writes with a wallet. Prices, portfolios, launches, swaps, transfers — the command-line toolkit for Robinhood Chain (chain 4663). This page is a real, typeable terminal.">
+<title>hood-cli: command-line toolkit for Robinhood Chain</title>
+<meta name="description" content="hood-cli is a command-line tool for Robinhood Chain (chain 4663): instant reads with zero config, guarded swaps and transfers with an encrypted local wallet. Install with npm i -g hood-cli. This page is a real, typeable terminal.">
 <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-cli/">
 <meta name="theme-color" content="#050505">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="hood-cli — the command line for Robinhood Chain">
+<meta property="og:title" content="hood-cli: command-line toolkit for Robinhood Chain">
 <meta property="og:description" content="Type a real hood-cli command into this page and get a real answer: a captured mainnet session, or the CLI's own --help text. Zero fabricated output.">
 <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-cli/">
 <meta property="og:site_name" content="hood-cli">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="hood-cli — the command line for Robinhood Chain">
+<meta name="twitter:title" content="hood-cli: command-line toolkit for Robinhood Chain">
 <meta name="twitter:description" content="Type a real hood-cli command into this page and get a real answer: a captured mainnet session, or the CLI's own --help text.">
 
 <link rel="stylesheet" href="./site.css">
@@ -29,8 +29,8 @@
   "description": "The command-line toolkit for Robinhood Chain (chain ID 4663): instant reads with zero config, guarded writes with an encrypted local wallet. Prices, the full Stock Token board, memecoin launches, portfolios, swaps, transfers, and transaction decoding.",
   "url": "https://nirholas.github.io/robinhood-chain-cli/",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Node.js >= 20 (macOS, Linux, Windows)",
-  "softwareVersion": "0.2.0",
+  "operatingSystem": "Node.js ^22.20.0 || >=24.5.0 (macOS, Linux, Windows)",
+  "softwareVersion": "0.2.1",
   "license": "https://github.com/nirholas/robinhood-chain-cli/blob/main/LICENSE",
   "codeRepository": "https://github.com/nirholas/robinhood-chain-cli",
   "downloadUrl": "https://www.npmjs.com/package/hood-cli",
@@ -102,7 +102,7 @@ Any other command name shows its real <code>--help</code>. Type <code>help</code
 
 <section class="block wrap" id="install-full">
   <h2>Install</h2>
-  <p class="sub">Node ≥ 20. Reads work with zero setup — no wallet, no API key. Writes need a wallet and always stop for confirmation.</p>
+  <p class="sub">Node ^22.20.0 || &gt;=24.5.0. Reads work with zero setup — no wallet, no API key. Writes need a wallet and always stop for confirmation.</p>
   <pre><code># install globally — ships two equivalent binaries: hood and hoodc
 npm install -g hood-cli
 

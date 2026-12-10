@@ -1,4 +1,4 @@
-# hood-cli
+# hood-cli: command-line toolkit for Robinhood Chain
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/robinhood-chain-cli?style=flat&logo=github)](https://github.com/nirholas/robinhood-chain-cli/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/robinhood-chain-cli?style=flat)](https://github.com/nirholas/robinhood-chain-cli/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/robinhood-chain-cli/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/robinhood-chain-cli/blob/HEAD/AGENTS.md)
@@ -8,10 +8,10 @@
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/nirholas/robinhood-chain-cli)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/nirholas/robinhood-chain-cli)
 
-**The command-line toolkit for [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663).**
+**hood-cli is a command-line tool for [Robinhood Chain](https://docs.robinhood.com/chain/) (mainnet chain ID 4663) that reads prices, portfolios and launches with zero config and signs guarded swaps and transfers with an encrypted local wallet.**
 
 Instant reads with zero config, guarded writes with an encrypted local wallet. Prices,
-portfolios, launches, swaps, transfers, transaction decoding — the `gh`/`vercel` of Robinhood
+portfolios, launches, swaps, transfers, transaction decoding: the `gh`/`vercel` of Robinhood
 Chain. Built on [`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk) and
 [viem](https://viem.sh).
 
@@ -24,7 +24,7 @@ work immediately with no wallet or API key. Write commands (`swap`, `transfer`,
 Docs + a live animated terminal demo (a REAL captured session, not invented output):
 **https://nirholas.github.io/robinhood-chain-cli/** · full flag-by-flag command reference:
 **https://nirholas.github.io/robinhood-chain-cli/commands.html** (generated straight from `hood
-<command> --help` — never hand-written, never drifts from the shipped binary).
+<command> --help`: never hand-written, never drifts from the shipped binary).
 
 ## Install
 
@@ -34,7 +34,7 @@ npm install -g hood-cli
 
 This installs two equivalent binaries: `hood` and `hoodc`.
 
-Run without installing:
+Run without installing (`npx -y -p hood-cli hood price AAPL` also works):
 
 ```bash
 npx hood-cli price AAPL
@@ -50,7 +50,7 @@ npm run build
 node dist/cli.js price AAPL
 ```
 
-Requires Node ≥ 20.
+Requires Node `^22.20.0 || >=24.5.0`.
 
 ## Quickstart
 
@@ -89,7 +89,7 @@ Rate            1 USDG ≈ 0.000554 WETH
 Route           direct pool
 ```
 
-Every command supports `--json` for machine-readable output — pipe it into `jq` or a script.
+Every command supports `--json` for machine-readable output: pipe it into `jq` or a script.
 
 ## Global options
 
@@ -113,7 +113,7 @@ These apply to every command and must come before the subcommand name (`hood --j
 | --- | --- |
 | `price <symbol>` | Chainlink oracle price + DEX price + premium for a Stock Token |
 | `stocks` | The full Stock Token board with live Chainlink prices |
-| `coins` | Memecoin screener — newest or trending launches |
+| `coins` | Memecoin screener: newest or trending launches |
 | `launches` | Recent memecoin launches from NOXA and The Odyssey |
 | `portfolio <address>` | Multiplier-correct Stock Token positions + USD totals for an address |
 | `tx <hash>` | Decode a transaction: status, transfers, gas, method |
@@ -125,7 +125,7 @@ These apply to every command and must come before the subcommand name (`hood --j
 | `deploy-token` | Deploy a fixed-supply ERC-20 from a JSON config (direct-rail, no launchpad) |
 | `config` | Manage hood-cli settings (rpc, wallet, network) |
 
-Every argument below is a real, implemented flag — run `hood <command> --help` at any time to
+Every argument below is a real, implemented flag: run `hood <command> --help` at any time to
 see it straight from the CLI.
 
 ### `hood price <symbol>`
@@ -148,7 +148,7 @@ hood price TSLA --watch --interval 2000
 
 ### `hood stocks`
 
-The full Stock Token board — every canonical, verified Stock Token with a live Chainlink feed.
+The full Stock Token board: every canonical, verified Stock Token with a live Chainlink feed.
 
 | Flag | Description |
 | --- | --- |
@@ -176,7 +176,7 @@ activity.
 | `--limit <n>` | rows to show (default `20`) |
 | `--names` | resolve token symbols on-chain |
 
-Mainnet only — the launchpads don't exist on testnet.
+Mainnet only: the launchpads don't exist on testnet.
 
 ```bash
 hood coins --names
@@ -241,7 +241,7 @@ hood token 0xcBB9...
 ### `hood watch <addrOrToken>`
 
 Streams live activity until `Ctrl-C`. Without `--token`, a wallet address streams native ETH
-in/out plus every USDG transfer touching it (mainnet only — it needs the Stock Token
+in/out plus every USDG transfer touching it (mainnet only: it needs the Stock Token
 registry). With `--token`, or when the argument isn't a valid address, it streams every
 transfer of that token.
 
@@ -262,9 +262,9 @@ Quotes a Uniswap v3 swap by default; add `--execute` to sign and send it. Recogn
 
 | Flag | Description |
 | --- | --- |
-| `--sell <token>` | ticker or address to sell (e.g. `USDG`) — required |
-| `--buy <token>` | ticker or address to buy — required |
-| `--amount <amount>` | amount of `--sell` to spend, in whole tokens — required |
+| `--sell <token>` | ticker or address to sell (e.g. `USDG`): required |
+| `--buy <token>` | ticker or address to buy: required |
+| `--amount <amount>` | amount of `--sell` to spend, in whole tokens: required |
 | `--slippage <bps>` | slippage tolerance in basis points (default `50` = 0.5%) |
 | `--execute` | sign and send (default: quote only) |
 
@@ -275,7 +275,7 @@ hood swap --sell USDG --buy AAPL --amount 500 --slippage 100 --execute
 
 `--execute` prints a confirmation table and stops for an explicit `y`/`N` unless `--yes` is
 passed. It also checks the configured `maxSpendUsd` cap (see **Configuration** below) and
-Stock Token acquisition eligibility — a swap that mints/acquires a Stock Token for a
+Stock Token acquisition eligibility: a swap that mints/acquires a Stock Token for a
 non-affirmed operator fails with a guard error until you pass
 `--acknowledge-eligibility`.
 
@@ -285,8 +285,8 @@ Sends native ETH or an ERC-20 token to an address.
 
 | Flag | Description |
 | --- | --- |
-| `--to <address>` | recipient address — required |
-| `--amount <amount>` | amount to send, in whole tokens — required |
+| `--to <address>` | recipient address: required |
+| `--amount <amount>` | amount to send, in whole tokens: required |
 | `--token <token>` | ticker or address to send (default: native ETH) |
 
 ```bash
@@ -299,7 +299,7 @@ Same confirmation gate and `maxSpendUsd` cap as `swap`.
 ### `hood faucet`
 
 Prints the testnet faucet URL and instructions, plus your current testnet balances if a
-wallet is configured. Testnet-only (`--network testnet`); each claim (browser-only — it
+wallet is configured. Testnet-only (`--network testnet`); each claim (browser-only: it
 requires Cloudflare Turnstile + Google Sign-In and can't be automated) drips testnet ETH plus
 5 each of `TSLA`, `AMZN`, `PLTR`, `NFLX`, `AMD`.
 
@@ -309,12 +309,12 @@ hood faucet --network testnet
 
 ### `hood deploy-token`
 
-Deploys a fixed-supply ERC-20 (not a Stock Token, not launchpad-listed — a plain direct-rail
+Deploys a fixed-supply ERC-20 (not a Stock Token, not launchpad-listed: a plain direct-rail
 token) from a JSON config.
 
 | Flag | Description |
 | --- | --- |
-| `--config <path>` | path to a JSON file: `{ name, symbol, decimals?, initialSupply }` — required |
+| `--config <path>` | path to a JSON file: `{ name, symbol, decimals?, initialSupply }`: required |
 | `--execute` | sign and send (default: print the deploy plan only) |
 
 Config file example:
@@ -355,16 +355,16 @@ hood config list
 
 `config set wallet` with no value generates a new private key (or, if
 `ROBINHOOD_CHAIN_IMPORT_KEY` is set, imports it), prompts twice for a password, and writes an
-AES-256-GCM keystore (scrypt KDF, Node's built-in `crypto` — the same primitive set as the
+AES-256-GCM keystore (scrypt KDF, Node's built-in `crypto`: the same primitive set as the
 Web3 Secret Storage spec) to `~/.config/hood/keystore.json`. The private key never touches the
 config file or plaintext disk.
 
 ### `hood init`
 
 The one-command onboarding wizard for the whole trading stack: this CLI's wallet, the
-[`hood-traders`](https://github.com/nirholas/robinhood-chain-traders) `llm-strategist` (bring your own key —
+[`hood-traders`](https://github.com/nirholas/robinhood-chain-traders) `llm-strategist` (bring your own key:
 Claude, OpenAI, Groq, or OpenRouter), and the [`hood-alerts`](https://github.com/nirholas/robinhood-chain-alert-bot)
-Telegram bot / Discord bot / X (Twitter) auto-posting. Every step is optional — skip anything you
+Telegram bot / Discord bot / X (Twitter) auto-posting. Every step is optional: skip anything you
 don't need with `n` or Enter.
 
 ```bash
@@ -379,7 +379,7 @@ cp hood-traders.env hood-traders/.env && cd hood-traders && npx hood-traders
 cp hood-alerts.env  hood-alerts/.env  && cd hood-alerts  && npx hood-alerts
 ```
 
-Needs an interactive terminal (secrets are typed, not passed as flags) — in CI or a non-interactive
+Needs an interactive terminal (secrets are typed, not passed as flags): in CI or a non-interactive
 shell, copy `hood-traders/.env.example` and `hood-alerts/.env.example` by hand instead.
 
 ## Wallet & signing
@@ -387,7 +387,7 @@ shell, copy `hood-traders/.env.example` and `hood-alerts/.env.example` by hand i
 Every write command (`swap --execute`, `transfer`, `deploy-token --execute`, `config set
 wallet`) needs a signer. Precedence:
 
-1. `ROBINHOOD_CHAIN_PRIVATE_KEY` env var — a hex private key (with or without `0x` prefix).
+1. `ROBINHOOD_CHAIN_PRIVATE_KEY` env var: a hex private key (with or without `0x` prefix).
    Best for CI or power users; bypasses the keystore entirely.
 2. The encrypted keystore created by `hood config set wallet`, unlocked by a password prompt
    (or the `HOOD_WALLET_PASSWORD` env var, so scripts never need an interactive TTY).
@@ -411,7 +411,7 @@ Persistent config keys (`hood config set <key> <value>`):
 | `network` | default network for every command: `mainnet` or `testnet` |
 | `rpc` | custom mainnet RPC URL |
 | `testnetRpc` | custom testnet RPC URL |
-| `alchemyKey` | Alchemy API key — builds `https://robinhood-mainnet.g.alchemy.com/v2/{key}` automatically |
+| `alchemyKey` | Alchemy API key: builds `https://robinhood-mainnet.g.alchemy.com/v2/{key}` automatically |
 | `maxSpendUsd` | hard USD ceiling on a single `swap`/`transfer`; the write is refused if the estimated spend exceeds it (unpriceable tokens are never blocked, only warned about) |
 | `wallet` | special: runs the interactive wallet setup flow described above |
 
@@ -461,12 +461,12 @@ underlying cause, or `--json` to get `{ error, hint, exitCode }` for scripting.
 npm install
 npm run build       # tsup → dist/cli.js (single self-contained ESM file)
 npm run typecheck
-npm test             # vitest run tests/unit — parsing, formatting, guard rails (offline)
-npm run e2e          # scripts/e2e.mjs — exercises the BUILT binary against live chain data
+npm test             # vitest run tests/unit: parsing, formatting, guard rails (offline)
+npm run e2e          # scripts/e2e.mjs: exercises the BUILT binary against live chain data
 ```
 
 `npm run compile-erc20` regenerates `src/generated/erc20.ts` from `contracts/ERC20.sol`
-(the fixed-supply token `deploy-token` deploys) — only needed if you change the contract.
+(the fixed-supply token `deploy-token` deploys): only needed if you change the contract.
 
 ### Docs site
 
@@ -482,14 +482,14 @@ npm run docs           # runs all three in order
 
 `docs/index.template.html` and `docs/commands.template.html` are the editable sources;
 `docs/index.html` and `docs/commands.html` are the generated, real-data-inlined output that
-Pages actually serves — re-run `npm run docs` after any command change to keep them in sync.
+Pages actually serves: re-run `npm run docs` after any command change to keep them in sync.
 
 **Where it's hosted:** GitHub Pages is the default (`Settings → Pages → Deploy from a branch →
 main → /docs`) → <https://nirholas.github.io/robinhood-chain-cli/>. The **Deploy to Cloudflare**
-and **Deploy with Vercel** buttons at the top of this README are one-click alternatives —
+and **Deploy with Vercel** buttons at the top of this README are one-click alternatives:
 `wrangler.json`/`vercel.json` at the repo root both point at `docs/` as a plain static folder, no
 build command needed. There's no server component to this tool (it's a local CLI), so only the
-docs site is deployable — `npm install -g hood-cli` is how you get the tool itself.
+docs site is deployable: `npm install -g hood-cli` is how you get the tool itself.
 
 ### Publishing
 
@@ -499,6 +499,44 @@ npm test
 npm pack               # verify the tarball installs clean: npm i -g ./hood-cli-*.tgz
 npm publish --access public
 ```
+
+## FAQ
+
+### What is hood-cli?
+
+An npm package (`hood-cli`) that installs two identical binaries, `hood` and `hoodc`. It has 14 commands: `price`, `stocks`, `coins`, `launches`, `portfolio`, `tx`, `token`, `watch`, `swap`, `transfer`, `faucet`, `deploy-token`, `config` and `init`.
+
+### Do I need a wallet or an API key?
+
+Not for reads. `price`, `stocks`, `coins`, `launches`, `tx`, `token`, `portfolio` and `watch` work with no wallet and no key. Writes (`swap --execute`, `transfer`, `deploy-token --execute`) need a signer, either `ROBINHOOD_CHAIN_PRIVATE_KEY` or the keystore made by `hood config set wallet`.
+
+### Where is my private key stored?
+
+Never in `config.json`. `hood config set wallet` writes an AES-256-GCM keystore (scrypt key derivation) to `~/.config/hood/keystore.json`, or to `$HOOD_CONFIG_DIR`. The config file only caches the wallet address.
+
+### Does a swap or transfer send immediately?
+
+No. `swap` prints a quote unless you pass `--execute`. With `--execute`, `swap`, `transfer` and `deploy-token` print a confirmation table and wait for `y`. With no TTY and no `--yes`, the command exits with code 4 instead of proceeding.
+
+### How do I cap what a script can spend?
+
+Run `hood config set maxSpendUsd 500`. Every swap and transfer is checked against it before signing and refused with exit code 4 if the estimate is higher. A token that cannot be priced is not blocked by the cap, only warned about.
+
+### How do I use it on testnet?
+
+Pass `--network testnet` on any command, or run `hood config set network testnet`. The testnet is chain ID 46630. `hood faucet --network testnet` prints the faucet link and your balances. Launchpad commands and Chainlink prices are mainnet only.
+
+### How do I use it from a script or CI?
+
+Add `--json` for machine-readable output and `--yes` to skip the prompt on writes. Set `ROBINHOOD_CHAIN_PRIVATE_KEY`, or `HOOD_WALLET_PASSWORD` for a keystore. Errors print `{ error, hint, exitCode }` as JSON. Exit codes are 0 success, 1 generic failure, 2 bad usage, 3 network, 4 guard refused, 5 not found, 6 wallet problem.
+
+### Why does a Stock Token buy fail with exit code 4?
+
+The swap guard refuses any write that acquires a Stock Token unless `--acknowledge-eligibility` is passed. Selling a Stock Token and trading other tokens do not need it.
+
+### Which RPC does it use?
+
+Resolution order is `--rpc`, then `alchemyKey` (mainnet) or `testnetRpc`, then `rpc`, then the `hoodchain` SDK's public default.
 
 ## License
 

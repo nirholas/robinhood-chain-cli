@@ -1,7 +1,7 @@
 {
   "name": "hood-cli",
   "version": "0.2.1",
-  "description": "The command-line toolkit for Robinhood Chain (chain 4663): instant reads with zero config, guarded writes with a wallet. Prices, portfolios, launches, swaps, transfers — the gh/vercel of Robinhood Chain.",
+  "description": "hood-cli is the command-line toolkit for Robinhood Chain (chain 4663): instant reads with zero config, guarded swaps and transfers with a wallet. Prices, Stock Tokens, portfolios, launches, transaction decoding.",
   "keywords": [
     "robinhood",
     "robinhood-chain",
@@ -11,7 +11,12 @@
     "uniswap",
     "chainlink",
     "web3",
-    "viem"
+    "viem",
+    "hood-cli",
+    "hoodchain",
+    "evm",
+    "uniswap-v3",
+    "command-line"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas (https://x.com/nichxbt)",

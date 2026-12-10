@@ -1,13 +1,13 @@
 # robinhood-chain-cli
 
-> The command-line toolkit for Robinhood Chain: instant reads with zero config, guarded writes with a wallet. The gh/vercel of Robinhood Chain. npm: hood-cli.
+> hood-cli is a command-line tool for Robinhood Chain: instant reads with zero config, guarded swaps and transfers with a wallet. npm: hood-cli.
 
-# hood-cli
+# hood-cli: command-line toolkit for Robinhood Chain
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/nirholas/robinhood-chain-cli)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/nirholas/robinhood-chain-cli)
 
-**The command-line toolkit for [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663).**
+**hood-cli is a command-line tool for [Robinhood Chain](https://docs.robinhood.com/chain/) (mainnet chain ID 4663) that reads prices, portfolios and launches with zero config and signs guarded swaps and transfers with an encrypted local wallet.**
 
 Instant reads with zero config, guarded writes with an encrypted local wallet. Prices,
 portfolios, launches, swaps, transfers, transaction decoding: the `gh`/`vercel` of Robinhood
@@ -33,7 +33,7 @@ npm install -g hood-cli
 
 This installs two equivalent binaries: `hood` and `hoodc`.
 
-Run without installing:
+Run without installing (`npx -y -p hood-cli hood price AAPL` also works):
 
 ```bash
 npx hood-cli price AAPL
@@ -49,7 +49,7 @@ npm run build
 node dist/cli.js price AAPL
 ```
 
-Requires Node ≥ 20.
+Requires Node `^22.20.0 || >=24.5.0`.
 
 ## Quickstart
 
@@ -59,7 +59,8 @@ $ hood price AAPL
 Oracle    $315.50
 Updated   1d 18h ago
 DEX       no pool
-Premium  : Token     0xaF3D…93f9
+Premium   —
+Token     0xaF3D…93f9
 
 $ hood stocks --sort premium --dex --limit 6
 ◈ Stock Tokens · mainnet · 6 shown · 6 priced
@@ -360,7 +361,8 @@ config file or plaintext disk.
 ### `hood init`
 
 The one-command onboarding wizard for the whole trading stack: this CLI's wallet, the
-[`hood-traders`](https://github.com/nirholas/robinhood-chain-traders) `llm-strategist` (bring your own key: Claude, OpenAI, Groq, or OpenRouter), and the [`hood-alerts`](https://github.com/nirholas/robinhood-chain-alert-bot)
+[`hood-traders`](https://github.com/nirholas/robinhood-chain-traders) `llm-strategist` (bring your own key:
+Claude, OpenAI, Groq, or OpenRouter), and the [`hood-alerts`](https://github.com/nirholas/robinhood-chain-alert-bot)
 Telegram bot / Discord bot / X (Twitter) auto-posting. Every step is optional: skip anything you
 don't need with `n` or Enter.
 
@@ -483,7 +485,8 @@ Pages actually serves: re-run `npm run docs` after any command change to keep th
 
 **Where it's hosted:** GitHub Pages is the default (`Settings → Pages → Deploy from a branch →
 main → /docs`) → <https://nirholas.github.io/robinhood-chain-cli/>. The **Deploy to Cloudflare**
-and **Deploy with Vercel** buttons at the top of this README are one-click alternatives: `wrangler.json`/`vercel.json` at the repo root both point at `docs/` as a plain static folder, no
+and **Deploy with Vercel** buttons at the top of this README are one-click alternatives:
+`wrangler.json`/`vercel.json` at the repo root both point at `docs/` as a plain static folder, no
 build command needed. There's no server component to this tool (it's a local CLI), so only the
 docs site is deployable: `npm install -g hood-cli` is how you get the tool itself.
 
@@ -496,6 +499,44 @@ npm pack               # verify the tarball installs clean: npm i -g ./hood-cli-
 npm publish --access public
 ```
 
+## FAQ
+
+### What is hood-cli?
+
+An npm package (`hood-cli`) that installs two identical binaries, `hood` and `hoodc`. It has 14 commands: `price`, `stocks`, `coins`, `launches`, `portfolio`, `tx`, `token`, `watch`, `swap`, `transfer`, `faucet`, `deploy-token`, `config` and `init`.
+
+### Do I need a wallet or an API key?
+
+Not for reads. `price`, `stocks`, `coins`, `launches`, `tx`, `token`, `portfolio` and `watch` work with no wallet and no key. Writes (`swap --execute`, `transfer`, `deploy-token --execute`) need a signer, either `ROBINHOOD_CHAIN_PRIVATE_KEY` or the keystore made by `hood config set wallet`.
+
+### Where is my private key stored?
+
+Never in `config.json`. `hood config set wallet` writes an AES-256-GCM keystore (scrypt key derivation) to `~/.config/hood/keystore.json`, or to `$HOOD_CONFIG_DIR`. The config file only caches the wallet address.
+
+### Does a swap or transfer send immediately?
+
+No. `swap` prints a quote unless you pass `--execute`. With `--execute`, `swap`, `transfer` and `deploy-token` print a confirmation table and wait for `y`. With no TTY and no `--yes`, the command exits with code 4 instead of proceeding.
+
+### How do I cap what a script can spend?
+
+Run `hood config set maxSpendUsd 500`. Every swap and transfer is checked against it before signing and refused with exit code 4 if the estimate is higher. A token that cannot be priced is not blocked by the cap, only warned about.
+
+### How do I use it on testnet?
+
+Pass `--network testnet` on any command, or run `hood config set network testnet`. The testnet is chain ID 46630. `hood faucet --network testnet` prints the faucet link and your balances. Launchpad commands and Chainlink prices are mainnet only.
+
+### How do I use it from a script or CI?
+
+Add `--json` for machine-readable output and `--yes` to skip the prompt on writes. Set `ROBINHOOD_CHAIN_PRIVATE_KEY`, or `HOOD_WALLET_PASSWORD` for a keystore. Errors print `{ error, hint, exitCode }` as JSON. Exit codes are 0 success, 1 generic failure, 2 bad usage, 3 network, 4 guard refused, 5 not found, 6 wallet problem.
+
+### Why does a Stock Token buy fail with exit code 4?
+
+The swap guard refuses any write that acquires a Stock Token unless `--acknowledge-eligibility` is passed. Selling a Stock Token and trading other tokens do not need it.
+
+### Which RPC does it use?
+
+Resolution order is `--rpc`, then `alchemyKey` (mainnet) or `testnetRpc`, then `rpc`, then the `hoodchain` SDK's public default.
+
 ## License
 
 All rights reserved. See [LICENSE](./LICENSE).
@@ -503,7 +544,3 @@ All rights reserved. See [LICENSE](./LICENSE).
 ---
 
 Built by [nirholas](https://x.com/nichxbt) · [three.ws](https://three.ws)
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/robinhood-chain-cli&type=Date)](https://www.star-history.com/#nirholas/robinhood-chain-cli&Date)
