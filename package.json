@@ -58,7 +58,7 @@
     "prepublishOnly": "npm run build && npm test"
   },
   "dependencies": {
-    "commander": "^12.1.0",
+    "commander": "^15.1.0",
     "hoodchain": "^0.1.1",
     "viem": "^2.58.10",
     "ws": "^8.23.1"
