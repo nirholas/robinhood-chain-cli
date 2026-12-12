@@ -61,7 +61,7 @@
     "commander": "^12.1.0",
     "hoodchain": "^0.1.1",
     "viem": "^2.58.10",
-    "ws": "^8.23.1"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
