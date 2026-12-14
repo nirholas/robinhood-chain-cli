@@ -12,3 +12,7 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # solc 0.9 rejects the ^0.8 pragmas; artifacts are pinned to one compiler.
+      - dependency-name: "solc"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
