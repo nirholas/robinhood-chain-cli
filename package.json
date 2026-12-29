@@ -60,15 +60,15 @@
   "dependencies": {
     "commander": "^15.1.0",
     "hoodchain": "^0.1.1",
-    "viem": "^2.58.13",
-    "ws": "^8.23.3"
+    "viem": "^2.58.15",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/ws": "^8.18.2",
     "solc": "0.8.39",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
